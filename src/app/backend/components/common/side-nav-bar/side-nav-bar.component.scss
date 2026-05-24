@@ -1,0 +1,89 @@
+.sidenav {
+  display: flex;
+  flex-direction: column;
+  width: 220px;
+  min-width: 60px;
+  height: 100vh;
+  background: #012a5b;
+  color: #fff;
+  transition: width 0.2s;
+  position: fixed;
+  z-index: 1000;
+
+  &.collapsed {
+    width: 60px;
+    .app-name,
+    .sidenav-link span {
+      display: none;
+    }
+  }
+
+  .sidenav-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 1rem 1rem 1rem;
+    border-bottom: 0.1rem solid #7a7a7a9e;
+    position: relative;
+    .app-name {
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+
+    .toggle-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+      outline: none;
+    }
+  }
+
+  .sidenav-section {
+    list-style: none;
+    padding: 0;
+    margin: 0.3rem 0 0 0;
+    border-bottom: 0.1rem solid #7a7a7a9e;
+    .sidenav-item {
+      margin-bottom: 0.5rem;
+
+      .sidenav-link {
+        display: flex;
+        align-items: center;
+        padding: 0.75rem 1.2rem;
+        color: #adb5bd;
+        text-decoration: none;
+        border-radius: 0.4rem;
+        cursor: pointer;
+
+        i {
+          font-size: 1rem;
+          margin-right: 1rem;
+        }
+
+        &.active,
+        &:hover {
+          color: #fff;
+        }
+      }
+    }
+    .bi {
+      font-size: 22px !important;
+    }
+  }
+
+  .sidenav-bottom {
+    margin-top: auto;
+    margin-bottom: 1.5rem;
+  }
+  .app-logo {
+    width: 50px;
+    border-radius: 5px;
+  }
+  .user-name{
+    font-size: 0.8rem;
+    color: #eece1a;
+    margin-left: 0.5rem;
+  }
+}

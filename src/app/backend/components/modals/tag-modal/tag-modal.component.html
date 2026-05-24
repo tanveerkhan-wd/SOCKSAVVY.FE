@@ -1,0 +1,33 @@
+<div class="modal-header">
+  <h5 class="modal-title">{{ action === 'Add' ? 'Add' : 'Edit' }} {{ context }}</h5>
+  <button type="button" class="btn-close" aria-label="Close" (click)="close()"></button>
+</div>
+<form [formGroup]="formData">
+  <div class="modal-body">
+    <div class="mb-3">
+      <app-text-input
+        [formControl]="formData.controls['name']"
+        [label]="'Name'"
+        [type]="'text'"
+      ></app-text-input>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <app-button-rectangle
+      [title]="'Cancel'"
+      [icon]="'x'"
+      [color]="'danger'"
+      [size]="'sm'"
+      (click)="close()"
+    >
+    </app-button-rectangle>
+    <app-button-rectangle
+      [title]="action + ' ' +context"
+      [icon]="'plus-circle'"
+      [size]="'sm'"
+      [disabled]="formData.invalid"
+      (click)="save()"
+    >
+    </app-button-rectangle>
+  </div>
+</form>

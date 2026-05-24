@@ -1,0 +1,34 @@
+<ul class="nav nav-tabs" role="tablist">
+  <li class="nav-item" role="presentation" *ngFor="let tab of tabs">
+    <button
+      class="nav-link"
+      [class.active]="isActive(tab.id)"
+      [class.disabled]="tab.disabled"
+      [attr.id]="tab.id + '-tab'"
+      type="button"
+      role="tab"
+      [attr.aria-controls]="tab.id"
+      [attr.aria-selected]="isActive(tab.id)"
+      (click)="setActive(tab)"
+    >
+      <i *ngIf="tab.icon" class="bi" [ngClass]="tab.icon"></i>
+      {{ tab.label }}
+    </button>
+  </li>
+</ul>
+
+<div class="tab-content">
+  <div
+    *ngFor="let tab of tabs"
+    class="tab-pane fade"
+    [class.show]="isActive(tab.id)"
+    [class.active]="isActive(tab.id)"
+    [attr.id]="tab.id"
+    role="tabpanel"
+    [attr.aria-labelledby]="tab.id + '-tab'"
+  >
+    <ng-container *ngIf="tab.template">
+      <ng-container *ngTemplateOutlet="tab.template"></ng-container>
+    </ng-container>
+  </div>
+</div>

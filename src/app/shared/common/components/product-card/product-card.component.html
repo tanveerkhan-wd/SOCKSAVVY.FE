@@ -1,0 +1,13 @@
+<ng-container *ngFor="let product of products">
+  <div class="product-card">
+    <div class="card-header">
+      <span class="priority-indicator" [ngClass]="{'high': product.priority === 'high', 'medium': product.priority === 'medium', 'low': product.priority === 'low'}"></span>
+      <h3 class="card-title">{{ product.title }}</h3>
+      <div class="card-actions">
+        <button class="action-btn" title="View"><i class="bi bi-eye"></i></button>
+        <button class="action-btn" title="Edit"><i class="bi bi-pencil"></i></button>
+        <button class="action-btn" title="Delete"><i class="bi bi-trash"></i></button>
+        <button class="action-btn" title="More"><i class="bi bi-three-dots"></i></button>
+      </div>
+  </div>
+</div>

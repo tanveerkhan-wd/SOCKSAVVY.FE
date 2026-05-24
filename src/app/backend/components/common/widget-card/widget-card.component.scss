@@ -1,0 +1,36 @@
+.widget-card {
+  min-width: 180px;
+  min-height: 150px;
+  padding: 0.5rem;
+  background: #f7f7f7;
+  border-radius: 5px;
+  box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+  transition: box-shadow 0.2s;
+  gap: 0.5rem;
+
+  &:hover {
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+  }
+
+  .widget-icon {
+    font-size: 4rem;
+    color: #326fca;
+    display: flex;
+    padding: 0px 10px;
+  }
+  .widget-count {
+    font-size: 2rem;
+    color: #326fca;
+  }
+  .widget-title {
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    color: #495057;
+    font-weight: 600;
+  }
+
+  .widget-subtitle {
+    font-size: 0.95rem;
+    color: #6c757d;
+  }
+}

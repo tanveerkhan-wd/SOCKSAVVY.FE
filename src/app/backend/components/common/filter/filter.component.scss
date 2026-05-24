@@ -1,0 +1,23 @@
+.filter-container {
+  box-shadow: rgba(0, 0, 0, 0.05) 0px 1px 2px 0px;
+  min-height: 3rem;
+  display: flex;
+  background-color: #fff;
+}
+
+.filter-container .form-control {
+  border: none;
+  border-bottom: 2px solid #ced4da;
+  border-radius: 0;
+  background: #f8f9fa;
+  box-shadow: none;
+  transition: border-color 0.2s;
+
+  &:focus {
+    border: none;
+    border-bottom: 1px solid #2d67bf !important;
+    outline: none;
+    box-shadow: none;
+    background: #f8f9fa;
+  }
+}

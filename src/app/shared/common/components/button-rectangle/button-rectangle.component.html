@@ -1,0 +1,38 @@
+<button
+  *ngIf="!href"
+  [type]="type === 'submit' ? 'submit' : 'button'"
+  class="btn rectangle-btn
+    btn-{{color}}
+    btn-{{size}}
+    "
+  [class.btn-block]="isFullWidth"
+  [class.rounded-pill]="isRounded"
+  [class.btn-transparent]="isTransparent"
+  [class.active]="isActive"
+  [disabled]="disabled || isLoading"
+>
+  <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+  <i *ngIf="icon && !isLoading" class="bi bi-{{icon}} me-2"></i>
+  <span>{{ title }}</span>
+</button>
+
+<a
+  *ngIf="href"
+  [href]="href"
+  [target]="target"
+  [rel]="rel"
+  class="btn rectangle-btn
+    btn-{{type}}
+    btn-{{size}}
+    "
+  [class.btn-block]="isFullWidth"
+  [class.rounded-pill]="isRounded"
+  [class.btn-transparent]="isTransparent"
+  [class.active]="isActive"
+  [class.disabled]="disabled || isLoading"
+  tabindex="-1"
+>
+  <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+  <i *ngIf="icon && !isLoading" class="bi bi-{{icon}} me-2"></i>
+  <span>{{ title }}</span>
+</a>

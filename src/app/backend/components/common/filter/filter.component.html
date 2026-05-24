@@ -1,0 +1,15 @@
+<div class="row filter-container mt-2 py-3">
+    <div class="col-md-6">
+      <div class="input-group flex-nowrap">
+        <input type="text" class="form-control border-0 border-bottom bg-light" placeholder="Search list">
+        <span class="input-group-text border-0 border-bottom bg-light"><i class="bi bi-search"></i></span>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="btn-group float-end gap-2">
+        <ng-container *ngFor="let key of templateKeys">
+          <ng-container *ngTemplateOutlet="templates[key]"></ng-container>
+        </ng-container>
+      </div>
+    </div>
+</div>

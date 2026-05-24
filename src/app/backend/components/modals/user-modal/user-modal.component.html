@@ -1,0 +1,70 @@
+<div class="modal-header">
+  <h5 class="modal-title">{{ action === 'add' ? 'Add' : 'Edit' }} {{ context }}</h5>
+  <button type="button" class="btn-close" aria-label="Close" (click)="close()"></button>
+</div>
+<form [formGroup]="userForm">
+  <div class="modal-body">
+    <div class="mb-3">
+      <app-text-input
+        [formControl]="userForm.controls['firstName']"
+        [label]="'First Name'"
+        [type]="'text'"
+      ></app-text-input>
+    </div>
+    <div class="mb-3">
+      <app-text-input
+        [formControl]="userForm.controls['lastName']"
+        [label]="'Last Name'"
+        [type]="'text'"
+      ></app-text-input>
+    </div>
+    <div class="mb-3">
+      <app-text-input
+        [formControl]="userForm.controls['email']"
+        [label]="'Email'"
+        [type]="'text'"
+      ></app-text-input>
+    </div>
+    <div class="mb-3">
+      <app-text-input
+        [formControl]="userForm.controls['phoneNumber']"
+        [label]="'phoneNumber'"
+        [type]="'text'"
+      ></app-text-input>
+    </div>
+    <div class="mb-3">
+      <app-dropdown
+        [formControl]="userForm.controls['role']"
+        [label]="'Select User Roles'"
+        [options]="userRoles"
+        [multiselect]="true"
+        [placeholder]="'Select Role'"
+      ></app-dropdown>
+    </div>
+    <div class="mb-3">
+      <app-text-input
+        [formControl]="userForm.controls['isActive']"
+        [label]="'Is Active'"
+        [type]="'checkbox'"
+      ></app-text-input>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <app-button-rectangle
+      [title]="'Cancel'"
+      [icon]="'x'"
+      [color]="'danger'"
+      [size]="'sm'"
+      (click)="close()"
+    >
+    </app-button-rectangle>
+    <app-button-rectangle
+      [title]="action + ' ' +context"
+      [icon]="'plus-circle'"
+      [size]="'sm'"
+      [disabled]="userForm.invalid"
+      (click)="save()"
+    >
+    </app-button-rectangle>
+  </div>
+</form>

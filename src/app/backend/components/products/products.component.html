@@ -1,0 +1,31 @@
+<app-admin-base>
+  <app-filter
+    [context]="context"
+    [templates]="{
+      addBtn: addButtonTemplate,
+      addAttributeBtn: AddAttributeTemplate
+    }"
+  >
+  </app-filter>
+
+  <app-product-list></app-product-list>
+
+</app-admin-base>
+
+<ng-template #addButtonTemplate>
+  <app-button-rectangle
+    [title]="'Add ' + context"
+    icon="plus-circle"
+    color="primary"
+    (click)="addProduct()"
+  ></app-button-rectangle>
+</ng-template>
+
+<ng-template #AddAttributeTemplate>
+  <app-button-rectangle
+    [title]="'Add ' + context + ' Attribute'"
+    icon="plus-circle"
+    color="primary"
+    (click)="addProductAttribute()"
+  ></app-button-rectangle>
+</ng-template>

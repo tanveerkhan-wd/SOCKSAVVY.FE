@@ -1,0 +1,28 @@
+.home-carousel {
+  .carousel-inner {
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .carousel-item img {
+    height: 265px;
+    object-fit: cover;
+    width: 100%;
+    background: #f0f5ff;
+  }
+  .carousel-control-prev,
+  .carousel-control-next {
+    filter: invert(1);
+    width: 4rem;
+  }
+  .carousel-indicators [data-bs-target] {
+    background-color: #222;
+    width: 12px;
+    height: 4px;
+    border-radius: 2px;
+  }
+}
+@media (max-width: 767.98px) {
+  .home-carousel .carousel-item img {
+    height: 160px;
+  }
+}

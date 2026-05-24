@@ -1,0 +1,47 @@
+<app-admin-base
+  [title]="'User Details'"
+  [breadcrumbItems]="breadcrumbItems"
+  [showBackButton]="true"
+  [backButtonUrl]="'/admin/users'"
+>
+
+<div class="container-fluid container-wrapper mt-2">
+  <div class="row">
+    <div class="col-md-6">
+      <ul class="list-group">
+        <li class="list-group-item d-grid align-items-center">
+          <span class="sp-title">Name</span>
+          <span class="sp-description">
+            {{ user.firstName }} {{ user.lastName }}
+          </span>
+        </li>
+        <li class="list-group-item d-grid align-items-center">
+          <span class="sp-title">Email</span>
+          <span class="sp-description">{{ user.email }}</span>
+        </li>
+        <li class="list-group-item d-grid align-items-center">
+          <span class="sp-title">Status</span>
+          <span class="sp-description">{{ user.isActive ? 'Active' : 'Inactive' }}</span>
+        </li>
+      </ul>
+    </div>
+    <div class="col-md-6">
+      <ul class="list-group">
+        <li class="list-group-item d-grid align-items-center">
+          <span class="sp-title">Role</span>
+          <span class="sp-description">{{ user.role }}</span>
+        </li>
+        <li class="list-group-item d-grid align-items-center">
+          <span class="sp-title">Phone Number</span>
+          <span class="sp-description">{{ user.phoneNumber }}</span>
+        </li>
+        <li class="list-group-item d-grid align-items-center">
+          <span class="sp-title">Created At</span>
+          <span class="sp-description">{{ user.createdAt | date: 'short' }}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</app-admin-base>

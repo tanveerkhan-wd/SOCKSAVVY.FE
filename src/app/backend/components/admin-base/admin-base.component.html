@@ -1,0 +1,14 @@
+<div class="admin-layout">
+  <div class="admin-side-nav" [ngClass]="{'collapsed': isSidebarCollapsed}">
+    <app-side-nav-bar (isCollapsedChange)="collapsedChange($event)"></app-side-nav-bar>
+  </div>
+  <main class="container-fluid admin-content">
+    <app-top-nav-bar
+      [title]="title"
+      [breadcrumbItems]="breadcrumbItems"
+      [showBackButton]="showBackButton"
+      [backButtonUrl]="backButtonUrl"
+    ></app-top-nav-bar>
+    <ng-content></ng-content>
+  </main>
+</div>

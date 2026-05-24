@@ -1,0 +1,14 @@
+.toast-container {
+  min-width: 320px;
+  max-width: 400px;
+}
+
+.toast {
+  box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  font-size: 1rem;
+  border-radius: 0.4rem;
+  &.success { border-bottom: 3px solid rgb(10, 75, 39) !important }
+  &.danger { border-bottom: 3px solid rgb(126, 15, 39) !important }
+  &.info { border-bottom: 3px solid rgb(16, 96, 121) !important }
+  &.warning { border-bottom: 3px solid rgb(172, 169, 24) !important }
+}

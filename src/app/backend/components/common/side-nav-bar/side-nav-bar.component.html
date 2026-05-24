@@ -1,0 +1,74 @@
+<nav class="sidenav" [ngClass]="{ 'collapsed': isCollapsed }">
+  <!-- Top Section: App Name & Toggle -->
+  <div class="sidenav-top">
+    <span class="app-name d-flex gap-3" *ngIf="!isCollapsed">
+      <img src="assets/ss-icon.png" alt="Logo" class="app-logo" />
+      <div class="d-grid align-items-center">
+        <span class="title">SockSavvy</span>
+        <span class="user-name">Tanveer</span>
+      </div>
+    </span>
+    <button class="toggle-btn" (click)="toggleCollapse()" aria-label="Toggle sidebar">
+      <i class="bi" [ngClass]="isCollapsed ? 'bi-layout-sidebar-inset' : 'bi-layout-sidebar-inset-reverse'"></i>
+    </button>
+  </div>
+
+  <!-- Main Navigation Sections -->
+  <ul class="sidenav-section">
+    <li class="sidenav-item">
+      <a routerLink="/admin/dashboard" class="sidenav-link" routerLinkActive="active">
+        <i class="bi bi-speedometer2"></i>
+        <span *ngIf="!isCollapsed">Dashboard</span>
+      </a>
+    </li>
+    <li class="sidenav-item">
+      <a routerLink="/admin/users" class="sidenav-link" routerLinkActive="active">
+        <i class="bi bi-people"></i>
+        <span *ngIf="!isCollapsed">Users</span>
+      </a>
+    </li>
+  </ul>
+
+  <ul class="sidenav-section">
+    <li class="sidenav-item">
+      <a routerLink="/admin/products" class="sidenav-link" routerLinkActive="active">
+        <i class="bi bi-box-seam"></i>
+        <span *ngIf="!isCollapsed">Products</span>
+      </a>
+    </li>
+    <li class="sidenav-item">
+      <a routerLink="/admin/product/attributes" class="sidenav-link" routerLinkActive="active">
+        <i class="bi bi-sliders"></i>
+        <span *ngIf="!isCollapsed">Product Attributes</span>
+      </a>
+    </li>
+    <li class="sidenav-item">
+      <a routerLink="/admin/orders" class="sidenav-link" routerLinkActive="active">
+        <i class="bi bi-bag"></i>
+        <span *ngIf="!isCollapsed">Orders</span>
+      </a>
+    </li>
+    <li class="sidenav-item">
+      <a routerLink="/admin/invoices" class="sidenav-link" routerLinkActive="active">
+        <i class="bi bi-receipt"></i>
+        <span *ngIf="!isCollapsed">Invoices</span>
+      </a>
+    </li>
+  </ul>
+
+  <!-- Bottom Section: Profile & Logout -->
+  <ul class="sidenav-section sidenav-bottom">
+    <li class="sidenav-item">
+      <a routerLink="/admin/profile" class="sidenav-link" routerLinkActive="active">
+        <i class="bi bi-person"></i>
+        <span *ngIf="!isCollapsed">Profile</span>
+      </a>
+    </li>
+    <li class="sidenav-item">
+      <a (click)="logout()" class="sidenav-link">
+        <i class="bi bi-box-arrow-right"></i>
+        <span *ngIf="!isCollapsed">Logout</span>
+      </a>
+    </li>
+  </ul>
+</nav>

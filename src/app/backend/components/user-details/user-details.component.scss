@@ -1,0 +1,10 @@
+.list-group{
+  margin: 0;
+  padding: 0;
+  .list-group-item {
+    border: none;
+    &:hover {
+      background-color: darken(#f8f9fa, 5%);
+    }
+  }
+}

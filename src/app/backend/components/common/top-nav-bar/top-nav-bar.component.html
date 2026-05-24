@@ -1,0 +1,17 @@
+<div class="row top-nav-bar">
+  <div class="col text-start d-flex align-items-center">
+    <ng-container *ngIf="showBackButton">
+      <a [routerLink]="backButtonUrl" class="btn btn-link btn-back d-flex gap-2 align-items-center">
+        <i class="bi bi-arrow-left"></i> Back
+      </a>
+      <ng-container>|</ng-container>
+      <div *ngIf="breadcrumbItems.length > 0" class="breadcrumb">
+        <div *ngFor="let item of breadcrumbItems" class="breadcrumb-item">
+          <a [routerLink]="item.url" [class.active]="item.active" [class.disabled]="item.disabled">
+            <i [class]="item.icon"></i> {{ item.label }}
+          </a>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>

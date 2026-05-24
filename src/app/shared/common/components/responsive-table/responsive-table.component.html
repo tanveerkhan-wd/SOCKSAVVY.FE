@@ -1,0 +1,53 @@
+<div class="table-responsive">
+  <table class="table">
+    <thead>
+      <tr>
+        <th *ngFor="let col of columns">{{col.label}}</th>
+        <th *ngIf="actions.length">{{"Actions"}}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of paginatedData">
+        <td *ngFor="let col of columns">
+          <ng-container *ngIf="templates[col.key]; else defaultTemplate">
+            <ng-container *ngTemplateOutlet="templates[col.key]; context: { $implicit: row, value: row[col.key] }"></ng-container>
+          </ng-container>
+
+          <ng-template #defaultTemplate>
+            {{row[col.key]}}
+          </ng-template>
+
+        </td>
+        <td *ngIf="actions.length">
+          <button
+            *ngFor="let act of actions"
+            class="btn btn-sm me-1"
+            [ngClass]="{
+              'btn-outline-warning': act === 'view',
+              'btn-outline-primary': act === 'edit',
+              'btn-outline-danger': act === 'delete'
+            }"
+            (click)="onAction(act, row)"
+          >
+            <i [ngClass]="{
+              'bi bi-eye': act === 'view',
+              'bi bi-pencil': act === 'edit',
+              'bi bi-trash': act === 'delete'
+            }"></i>
+          </button>
+        </td>
+      </tr>
+      <tr *ngIf="paginatedData.length === 0">
+        <td [attr.colspan]="columns.length + (actions.length ? 1 : 0)" class="text-center text-muted">
+          No records found.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <app-pagination
+    [totalItems]="data.length"
+    [pageSize]="pageSize"
+    [currentPage]="currentPage"
+    (pageChange)="onPageChange($event)"
+  ></app-pagination>
+</div>

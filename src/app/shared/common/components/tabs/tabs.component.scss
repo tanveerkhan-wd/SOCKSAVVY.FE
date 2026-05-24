@@ -1,0 +1,79 @@
+.nav-tabs {
+  margin-top: 20px;
+  border-bottom: 2px solid #dee2e6;
+
+  .nav-link {
+    position: relative;
+    border: none;
+    border-radius: 0.5rem 0.5rem 0 0;
+    padding: 0.6rem 1.2rem;
+    margin-right: 0.25rem;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    color: #012a5b;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+
+    &:hover {
+      background-color: #e2e6ea;
+      color: #012a5b;
+    }
+
+    &.active {
+      background-color: #fff;
+      color: #012a5b;
+      font-weight: 600;
+      box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    &.disabled {
+      color: #adb5bd;
+      cursor: not-allowed;
+      background-color: #f1f3f5;
+    }
+
+    i.bi {
+      font-size: 1rem;
+      color: inherit;
+      transition: color 0.3s ease;
+    }
+
+    &:hover i.bi {
+      color: #012a5b;
+    }
+
+    &.disabled i.bi {
+      color: #adb5bd;
+    }
+  }
+}
+
+.tab-content {
+  padding: 1rem;
+  border: 1px solid #dee2e6;
+  border-top: none;
+  border-radius: 0 0 0.5rem 0.5rem;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+
+  .tab-pane {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+
+    &.active.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    &:not(.active) {
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      height: 0;
+      overflow: hidden;
+    }
+  }
+}

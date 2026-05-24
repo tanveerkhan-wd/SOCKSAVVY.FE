@@ -1,0 +1,24 @@
+.table-responsive {
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  background: #fff;
+  padding: 1rem;
+  margin-top: 1rem;
+  box-shadow: rgba(0, 0, 0, 0.05) 0px 6px 24px 0px, rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+}
+
+.table {
+  min-width: 600px;
+  th, td {
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+  th {
+    background: #f8f9fa;
+    font-weight: 600;
+    border-bottom: 2px solid #dee2e6;
+  }
+  td {
+    border-bottom: 1px solid #f1f3f5;
+  }
+}

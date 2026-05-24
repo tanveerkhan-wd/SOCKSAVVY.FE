@@ -1,0 +1,123 @@
+<app-admin-base>
+  <app-filter
+    [context]="context"
+    [templates]="{
+      addBrandBtn: addBrandButtonTemplate,
+      addSizeBtn: addSizeButtonTemplate,
+      addColorBtn: addColorButtonTemplate,
+      addTagBtn: addTagButtonTemplate,
+      addCategoryBtn: addCategoryButtonTemplate
+    }"
+  >
+  </app-filter>
+
+  <app-tabs [tabs]="tabData" [activeTab]="activeTab"></app-tabs>
+
+</app-admin-base>
+
+<ng-template #brandTemplate>
+  <app-responsive-table
+    [columns]="tableData.brand.columns"
+    [data]="tableData.brand.data"
+    [actions]="actions"
+    (action)="handleTableAction($event, 'brand')"
+    [templates]="{
+      logoUrl: logoUrlTemplate,
+    }"
+  ></app-responsive-table>
+</ng-template>
+
+<ng-template #logoUrlTemplate let-value>
+  <img [src]="getFileUrl(value.logoUrl)" alt="Logo Image Alt" class="img-fluid" style="max-width: 100px;">
+</ng-template>
+
+<ng-template #sizeTemplate>
+  <app-responsive-table
+    [columns]="tableData.size.columns"
+    [data]="tableData.size.data"
+    [actions]="actions"
+    (action)="handleTableAction($event , 'size')"
+  ></app-responsive-table>
+</ng-template>
+
+<ng-template #colorTemplate>
+  <app-responsive-table
+    [columns]="tableData.color.columns"
+    [data]="tableData.color.data"
+    [actions]="actions"
+    (action)="handleTableAction($event , 'color')"
+    [templates]="{
+      hexCode: hexCodeTemplate,
+    }"
+  ></app-responsive-table>
+</ng-template>
+
+<ng-template #hexCodeTemplate let-value>
+  <div class="d-flex align-items-center">
+    <span class="color-box" [style.background-color]="value.hexCode"></span>
+    <span class="color-name">{{ value.hexCode }}</span>
+  </div>
+</ng-template>
+
+<ng-template #tagTemplate>
+  <app-responsive-table
+    [columns]="tableData.tag.columns"
+    [data]="tableData.tag.data"
+    [actions]="actions"
+    (action)="handleTableAction($event , 'tag')"
+  ></app-responsive-table>
+</ng-template>
+
+<ng-template #categoryTemplate>
+  <app-responsive-table
+    [columns]="tableData.category.columns"
+    [data]="tableData.category.data"
+    [actions]="actions"
+    (action)="handleTableAction($event , 'category')"
+  ></app-responsive-table>
+</ng-template>
+
+<ng-template #addBrandButtonTemplate>
+  <app-button-rectangle
+    [title]="'Add Brand'"
+    icon="plus-circle"
+    color="primary"
+    (click)="openBrandModal()"
+  ></app-button-rectangle>
+</ng-template>
+
+<ng-template #addSizeButtonTemplate>
+  <app-button-rectangle
+    [title]="'Add Size'"
+    icon="plus-circle"
+    color="primary"
+    (click)="openSizeModal()"
+  ></app-button-rectangle>
+</ng-template>
+
+<ng-template #addColorButtonTemplate>
+  <app-button-rectangle
+    [title]="'Add Color'"
+    icon="plus-circle"
+    color="primary"
+    (click)="openColorModal()"
+  ></app-button-rectangle>
+</ng-template>
+
+<ng-template #addTagButtonTemplate>
+  <app-button-rectangle
+    [title]="'Add Tag'"
+    icon="plus-circle"
+    color="primary"
+    (click)="openTagModal()"
+  ></app-button-rectangle>
+</ng-template>
+
+<ng-template #addCategoryButtonTemplate>
+  <app-button-rectangle
+    [title]="'Add Category'"
+    icon="plus-circle"
+    color="primary"
+    (click)="openCategoryModal()"
+  ></app-button-rectangle>
+</ng-template>

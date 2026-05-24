@@ -1,0 +1,72 @@
+.form-group {
+  margin-bottom: 1rem;
+}
+.form-control {
+  width: 100%;
+  padding: 0.5rem;
+  border: none;
+  border-bottom: 1px solid #012a5b;
+  border-radius: 0;
+}
+
+.form-control:focus {
+  box-shadow: none;
+}
+
+.is-invalid {
+  border-color: red;
+}
+.invalid-feedback {
+  color: red;
+  font-size: 0.875rem;
+}
+
+//Checkbox
+  .checkbox-wrapper .switch {
+    display: inline-block;
+    height: 28px;
+    position: relative;
+    width: 50px;
+  }
+
+  .checkbox-wrapper .switch input {
+    display:none;
+  }
+
+  .checkbox-wrapper .slider {
+    background-color: #ccc;
+    bottom: 0;
+    cursor: pointer;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transition: .4s;
+  }
+
+  .checkbox-wrapper .slider:before {
+    background-color: #fff;
+    bottom: 3px;
+    content: "";
+    height: 22px;
+    left: 3px;
+    position: absolute;
+    transition: .4s;
+    width: 23px;
+  }
+
+  .checkbox-wrapper input:checked + .slider {
+    background-color: #66bb6a;
+  }
+
+  .checkbox-wrapper input:checked + .slider:before {
+    transform: translateX(21px);
+  }
+
+  .checkbox-wrapper .slider.round {
+    border-radius: 34px;
+  }
+
+  .checkbox-wrapper .slider.round:before {
+    border-radius: 50%;
+  }

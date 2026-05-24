@@ -1,0 +1,30 @@
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  transition: all 0.2s;
+
+  .admin-side-nav {
+    flex: 0 0 220px;
+    z-index: 1000;
+    transition: flex-basis 0.2s;
+    &.collapsed {
+      flex: 0 0 60px;
+    }
+  }
+}
+
+.admin-content {
+  flex: 1 1 auto;
+  background: #f8f9fa;
+  min-height: 100vh;
+}
+
+@media (max-width: 991.98px) {
+  app-side-nav-bar {
+    flex: 0 0 60px;
+  }
+  .admin-content {
+    padding: 1rem;
+  }
+}
+

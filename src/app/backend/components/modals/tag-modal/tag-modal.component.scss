@@ -1,0 +1,55 @@
+// Modal header with primary color and shadow
+.modal-header {
+  background: #012a5b;
+  color: #fff;
+  border-bottom: none;
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(13, 110, 253, 0.08);
+  .modal-title {
+    font-weight: 600;
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+  }
+  .btn-close {
+    filter: invert(1);
+    opacity: 0.8;
+    &:hover {
+      opacity: 1;
+    }
+  }
+}
+
+// Modal body with subtle background and padding
+.modal-body {
+  padding: 2rem 1.5rem 1rem 1.5rem;
+  border-bottom-left-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+}
+
+// Modal footer with clean separation
+.modal-footer {
+  background: #f8f9fa;
+  border-top: 1px solid #eaeaea;
+  border-bottom-left-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+  padding: 1rem 1.5rem;
+}
+
+// Error message styling
+.text-danger.small {
+  font-size: 0.92rem;
+  margin-top: 0.15rem;
+  display: block;
+}
+
+
+// Responsive adjustments
+@media (max-width: 576px) {
+  .modal-body, .modal-footer {
+    padding: 1rem;
+  }
+  .modal-header {
+    padding: 1rem;
+  }
+}

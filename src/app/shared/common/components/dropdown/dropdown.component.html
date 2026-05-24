@@ -1,0 +1,20 @@
+<div class="form-floating mb-3">
+  <select
+    class="form-select"
+    id="floatingSelect"
+    aria-label="Floating label select example"
+    [formControl]="control"
+    [ngClass]="{ 'is-invalid': control.invalid && (control.dirty || control.touched) }"
+  >
+    <option
+      *ngFor="let option of options"
+      [value]="option.name"
+    >
+      {{ option.name }}
+    </option>
+  </select>
+  <label for="floatingSelect">{{ label }}</label>
+  <div *ngIf="control.invalid && (control.dirty || control.touched)" class="invalid-feedback">
+    <ng-container *ngIf="control.errors?.['required']">This field is required.</ng-container>
+  </div>
+</div>
